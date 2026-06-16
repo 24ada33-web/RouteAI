@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pkl
+*.h5
+*.pt
+data/
+datasets/
+node_modules/

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Route Rationalization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- vis-network for graph visualization -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="glass-panel sidebar">
+            <div class="logo-area">
+                <div class="logo-icon"></div>
+                <h2>Route<span class="highlight">AI</span></h2>
+            </div>
+            
+            <p class="description">Dynamic Route Rationalization powered by Random Forest ML.</p>
+            
+            <div class="control-group">
+                <label for="start-node">Start Point</label>
+                <select id="start-node" class="glass-input"></select>
+            </div>
+            
+            <div class="control-group">
+                <label for="end-node">Destination</label>
+                <select id="end-node" class="glass-input"></select>
+            </div>
+            
+            <div class="control-group half-width">
+                <div class="sub-group">
+                    <label for="time-of-day">Time (Hour)</label>
+                    <input type="number" id="time-of-day" min="0" max="23" value="8" class="glass-input">
+                </div>
+                <div class="sub-group">
+                    <label for="day-of-week">Day</label>
+                    <select id="day-of-week" class="glass-input">
+                        <option value="0">Monday</option>
+                        <option value="1">Tuesday</option>
+                        <option value="2" selected>Wednesday</option>
+                        <option value="3">Thursday</option>
+                        <option value="4">Friday</option>
+                        <option value="5">Saturday</option>
+                        <option value="6">Sunday</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="weather">Weather Condition</label>
+                <select id="weather" class="glass-input">
+                    <option value="Clear">Clear ☀️</option>
+                    <option value="Rain" selected>Rain 🌧️</option>
+                    <option value="Snow">Snow ❄️</option>
+                </select>
+            </div>
+            
+            <button id="calculate-btn" class="primary-btn">
+                <span>Calculate Routes</span>
+            </button>
+            
+            <!-- Results Section -->
+            <div id="results-panel" class="results-panel hidden">
+                <div class="route-card static">
+                    <h4>Standard Route (Distance)</h4>
+                    <div class="metric">
+                        <span class="label">Time</span>
+                        <span class="value" id="static-time">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Dist</span>
+                        <span class="value" id="static-dist">--</span>
+                    </div>
+                </div>
+                
+                <div class="route-card dynamic">
+                    <h4>AI Optimized Route</h4>
+                    <div class="metric">
+                        <span class="label">Time</span>
+                        <span class="value highlight-text" id="dynamic-time">--</span>
+                    </div>
+                    <div class="metric savings hidden" id="savings-box">
+                        <span class="label">Saved</span>
+                        <span class="value" id="time-saved">--</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Graph Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="status-indicator">
+                    <span class="dot pulse"></span>
+                    <span id="status-text">System Ready</span>
+                </div>
+            </header>
+            
+            <div class="graph-container glass-panel">
+                <div id="network-canvas"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
